@@ -1,0 +1,25 @@
+name = "heatFlow"
+version = "0.1.0"
+defaultTargets = ["HeatFlow"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "7bcc5e95ffc0d80d94adc6f17715f224d59d209b"
+
+[[require]]
+name = "ov"
+path = "vendor/ov"
+copy = true
+
+[[lean_lib]]
+name = "HeatFlow"
+
+# Each comparator module is loaded in its own environment.
+[[lean_lib]]
+name = "Verification.Comparator.Challenge"
+srcDir = "comparators"
+
+[[lean_lib]]
+name = "Verification.Comparator.Solution"
+srcDir = "comparators"

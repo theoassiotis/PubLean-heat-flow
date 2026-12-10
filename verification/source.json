@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "paper": {
+    "title": "On the heat flow conjecture for random matrices",
+    "arxiv": "2608.05185v2",
+    "date": "2026-09-17",
+    "url": "https://arxiv.org/abs/2608.05185v2"
+  },
+  "mathematical_source_sha256": "ac31a292a9b8c3fcac00ad760f8c7de91153bfb0b2940ef632480de44ab0b460",
+  "lean": "leanprover/lean4:v4.36.0-rc2",
+  "external_packages": [
+    {
+      "name": "mathlib",
+      "url": "https://github.com/leanprover-community/mathlib4.git",
+      "rev": "7bcc5e95ffc0d80d94adc6f17715f224d59d209b"
+    },
+    {
+      "name": "plausible",
+      "url": "https://github.com/leanprover-community/plausible",
+      "rev": "129d1ba9a16bc0660f46c79e9fb041ef5d5d80de"
+    },
+    {
+      "name": "LeanSearchClient",
+      "url": "https://github.com/leanprover-community/LeanSearchClient",
+      "rev": "c61286b7b63cbfd563b28e11e81d0a18233a044a"
+    },
+    {
+      "name": "importGraph",
+      "url": "https://github.com/leanprover-community/import-graph",
+      "rev": "e5d5639bedc7feecfbcb98e30b3bf26463d9f722"
+    },
+    {
+      "name": "proofwidgets",
+      "url": "https://github.com/leanprover-community/ProofWidgets4",
+      "rev": "16259c0d07d61ee37d999d05b5cf96338b8daa11"
+    },
+    {
+      "name": "aesop",
+      "url": "https://github.com/leanprover-community/aesop",
+      "rev": "7d11bfa88558f8d3d90afdf6bd877ed70001498d"
+    },
+    {
+      "name": "Qq",
+      "url": "https://github.com/leanprover-community/quote4",
+      "rev": "b0256621cb88178e9ad932a53633077b3029e621"
+    },
+    {
+      "name": "batteries",
+      "url": "https://github.com/leanprover-community/batteries",
+      "rev": "4af7237d146261353907b06a01b6f3fc06cfa067"
+    },
+    {
+      "name": "Cli",
+      "url": "https://github.com/leanprover/lean4-cli",
+      "rev": "c09cb1e4f1e6e1c231a1175a12b681b075054a1b"
+    }
+  ],
+  "local_packages": [
+    {
+      "name": "ov",
+      "path": "vendor/ov"
+    }
+  ]
+}

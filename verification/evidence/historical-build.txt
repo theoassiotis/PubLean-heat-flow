@@ -1,0 +1,3 @@
+Historical ordinary Lake build with the same proof sources and locked package revisions
+Build completed successfully (9183 jobs).
+Exit status: 0

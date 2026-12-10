@@ -1,0 +1,6 @@
+Historical launcher outcomes
+1. Direct Bubblewrap launch: missing writable /run/user mount point, exit 1 before build.
+2. Outer namespace with /run/user: read-only export temporary directory, exit 1.
+3. Outer namespace with writable temporary storage: sandboxed comparison and Lean kernel acceptance, exit 0.
+4. Hosted run: the dependency-access preflight failed; build, Comparator and kernel checks did not run.
+The final historical scripted runs used the private namespace workaround with the Comparator sandbox enabled.

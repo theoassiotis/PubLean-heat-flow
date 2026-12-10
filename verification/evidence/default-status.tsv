@@ -1,0 +1,9 @@
+check	exit_status
+sandbox	0
+production-source	0
+build	0
+dependency-pins	0
+solution-axioms	0
+solution-axiom-whitelist	0
+comparator	0
+comparator-paranoid	0

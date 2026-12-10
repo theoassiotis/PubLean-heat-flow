@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite the mathematical paper when using this formalisation."
+type: software
+license: Apache-2.0
+title: "The heat flow conjecture for random matrices: Lean formalisation"
+authors:
+  - family-names: Assiotis
+    given-names: Theodoros
+preferred-citation:
+  type: article
+  title: "On the heat flow conjecture for random matrices"
+  authors:
+    - family-names: Assiotis
+      given-names: Theodoros
+  year: 2026
+  url: "https://arxiv.org/abs/2608.05185v2"

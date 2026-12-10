@@ -1,0 +1,6 @@
+{
+  "description": "OV modules in the Heat Flow import closure",
+  "paper": "https://arxiv.org/abs/2202.03362v3",
+  "source_sha256": "afae87c06ee3ff26515707b2dd6b8b3d47b908abac36e63ec5d5e1054d354184",
+  "external_dependencies": "lake-manifest.json"
+}

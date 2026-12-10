@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "evidence_kind": "historical",
+  "mathematical_source_sha256": "ac31a292a9b8c3fcac00ad760f8c7de91153bfb0b2940ef632480de44ab0b460",
+  "inherited_lean_files": 435,
+  "comment_only_edits": 106,
+  "comparator_sources": "identical executable inputs after comment cleanup and relocation",
+  "comparator_default_config": "byte-identical at the new path",
+  "public_dependency_entries": "identical locked Git entries",
+  "bundled_companion": "exact 186-module import closure checked against the pinned source",
+  "older_main_audits_bound_to": "same executable mathematical sources and dependency revisions",
+  "release_configuration_sha256": {
+    "lakefile.toml": "6e99ca63d7ec62c70e8404bc097c5e52cc12cc855e3b5bd56c004a103afd77f9",
+    "lake-manifest.json": "65f47146fadd49666aacc27cbf0c4109023e8cbbb398d43771540d34448ea8e4",
+    "vendor/ov/lakefile.toml": "e41bd2b4ada8c5546edd03f6d01567e4f63d68cb7c70c745f17868b1fd9de6e7",
+    "vendor/ov/lake-manifest.json": "dfffd09d23c7ff247f5ef54f3a15096a21d21f4a887880ecb718956d7aeaa5a8"
+  },
+  "coverage_limit": "The historical runs precede local vendoring and comparator relocation. Source binding is not a clean build or a Comparator run of the package."
+}

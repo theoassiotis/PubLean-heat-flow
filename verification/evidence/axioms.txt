@@ -1,0 +1,3 @@
+'HeatFlowComparator.theorem11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeatFlowComparator.theorem12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeatFlowComparator.corollary13' depends on axioms: [propext, Classical.choice, Quot.sound]

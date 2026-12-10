@@ -1,0 +1,10 @@
+Historical statement and axiom audits and selected-module replays
+FoundationsAudit: 1666 axiom closures, all within the standard whitelist.
+Audit: 19 axiom closures, all within the standard whitelist.
+HeatAlgebraAudit: 19 axiom closures, all within the standard whitelist.
+literal: 5 axiom closures, all within the standard whitelist.
+Normal selected-module replay accepted HeatFlow.GaussianSmoothConcentration.
+Normal selected-module replay accepted HeatFlow.GaussianProductStein.
+Normal selected-module replay accepted HeatFlow.GUEFourthMoment.
+Normal selected-module replay accepted HeatFlow.MehlerGaussianIntegral.
+The selected replays use the imported environment. An earlier umbrella replay exited 139; no umbrella pass is recorded.

@@ -1,0 +1,5 @@
+Historical sandboxed Lake Comparator
+Challenge and solution were built and exported.
+Lean default kernel accepts the solution
+Your solution is okay!
+Exit status: 0

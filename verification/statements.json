@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "statements": [
+    {
+      "paper": "Theorem 1.1",
+      "declaration": "HeatFlowComparator.theorem11",
+      "production_declaration": "HeatFlow.theorem11",
+      "signature": "theorem theorem11 {Ω : Type*} [MeasurableSpace Ω]\n    (P : Measure Ω) [IsProbabilityMeasure P]\n    (s s₀ : ℝ) (d κ₀ κ₁ : ℂ)\n    (Y Z₀ Z₁ : RandomMatrixSequence Ω) (bN : Size → ℂ) (b : ℂ) :\n  0 < s → 0 ≤ s₀ → ‖d‖ ≤ s₀ → ‖κ₀‖ ≤ s → ‖κ₁‖ ≤ s →\n  (∀ N, EllipticGaussian P N s₀ d (Y N)) →\n  (∀ N, EllipticGaussian P N s κ₀ (Z₀ N)) →\n  (∀ N, EllipticGaussian P N s κ₁ (Z₁ N)) →\n  SourcePerturbationsIndependent P Y Z₀ Z₁ →\n  ‖d + κ₀‖ < s₀ + s → ‖d + κ₁‖ < s₀ + s →\n  Tendsto bN atTop (𝓝 b) →\n  let S := s₀ + s\n  let c₀ := d + κ₀\n  let c₁ := d + κ₁\n  let p := fun N ω => (bN N • (1 : Mat N) + Y N ω + Z₀ N ω).charpoly\n  let q := fun N ω => covarianceHeat N c₀ c₁ (p N ω)\n  ∀ᵐ ω ∂P,\n    Weakly atTop (fun N => zeroMeasure N (q N ω))\n      (translate b (ellipticMeasure S c₁)) ∧\n    Weakly atTop\n      (fun N => eigenvalueMeasure N (bN N • (1 : Mat N) + Y N ω + Z₁ N ω))\n      (translate b (ellipticMeasure S c₁))",
+      "signature_token_sha256": "4b9cf953694d98c73247856ed06765d0dc8b404049f90a1a416b7438b1a17571",
+      "proof_status": "proved",
+      "external_mathematical_hypotheses": []
+    },
+    {
+      "paper": "Theorem 1.2",
+      "declaration": "HeatFlowComparator.theorem12",
+      "production_declaration": "HeatFlow.theorem12",
+      "signature": "theorem theorem12 {Ω : Type*} [MeasurableSpace Ω]\n    (P : Measure Ω) [IsProbabilityMeasure P]\n    (s : ℝ) (u c₀ : ℂ) (A : MatrixSequence)\n    (μ₀ : ProbabilityMeasure ℝ) (bN : Size → ℂ) (b : ℂ)\n    (Z₀ Z₁ : RandomMatrixSequence Ω) :\n  0 < s → ‖u‖ = 1 → ‖c₀‖ ≤ s →\n  (∀ N, (A N).IsHermitian) →\n  (∃ M : ℝ, ∀ N, operatorNorm N (A N) ≤ M) →\n  Weakly atTop (fun N => eigenvalueMeasure N (A N))\n    ((μ₀ : Measure ℝ).map Complex.ofReal) →\n  Tendsto bN atTop (𝓝 b) →\n  (∀ N, EllipticGaussian P N s c₀ (Z₀ N)) →\n  (∀ N, EllipticGaussian P N s ((s : ℂ) * u ^ 2) (Z₁ N)) →\n  let c₁ := (s : ℂ) * u ^ 2\n  let p := fun N ω => (bN N • (1 : Mat N) + u • A N + Z₀ N ω).charpoly\n  let q := fun N ω => covarianceHeat N c₀ c₁ (p N ω)\n  ∃ μ : ProbabilityMeasure ℝ,\n    SemicircleAddition (μ₀ : Measure ℝ) s (μ : Measure ℝ) ∧\n    (∀ ν : ProbabilityMeasure ℝ,\n      SemicircleAddition (μ₀ : Measure ℝ) s (ν : Measure ℝ) → ν = μ) ∧\n    (∀ᵐ ω ∂P,\n      Weakly atTop (fun N => zeroMeasure N (q N ω))\n        (affineReal b u (μ : Measure ℝ)) ∧\n      Weakly atTop\n        (fun N => eigenvalueMeasure N (bN N • (1 : Mat N) + u • A N + Z₁ N ω))\n        (affineReal b u (μ : Measure ℝ)))",
+      "signature_token_sha256": "a7920f87d6ffd4db1e270a7794a63a00048a0cbb8555a09aacd2011a3022e8d8",
+      "proof_status": "proved",
+      "external_mathematical_hypotheses": []
+    },
+    {
+      "paper": "Corollary 1.3",
+      "declaration": "HeatFlowComparator.corollary13",
+      "production_declaration": "HeatFlow.corollary13",
+      "signature": "theorem corollary13 {Ω : Type*} [MeasurableSpace Ω]\n    (P : Measure Ω) [IsProbabilityMeasure P] (G : RandomMatrixSequence Ω) :\n  (∀ N, Ginibre P N (G N)) →\n  ∀ᵐ ω ∂P,\n    Weakly atTop (fun N => zeroMeasure N (heat N (-1) (G N ω).charpoly))\n      ((semicircleMeasure 1).map Complex.ofReal)",
+      "signature_token_sha256": "985f91954fc346126ac2d97548b78b18dcda61e8b072c2424a2f3a6169d42f71",
+      "proof_status": "proved",
+      "external_mathematical_hypotheses": []
+    }
+  ],
+  "defining_sources": [
+    "HeatFlow/Definitions.lean",
+    "HeatFlow/Statements.lean"
+  ]
+}
