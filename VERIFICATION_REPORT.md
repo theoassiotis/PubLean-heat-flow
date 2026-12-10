@@ -6,8 +6,33 @@ arXiv:2608.05185v2. The archived runtime evidence applies to the recorded
 statement types and their underlying production proof sources at the same
 Lean and dependency revisions. The packaged Lake configuration replaces
 the companion Git resolution with a local path, and the Comparator files
-are located under `comparators/`. Runtime execution of this package
-configuration is outside the archival evidence.
+are located under `comparators/`. A separate clean Cloud run tested this
+packaged Lake configuration for the ordinary build and declaration checks.
+
+## Clean Cloud build
+
+On 10 December 2026, `bash scripts/verify.sh` exited 0 in a fresh checkout of
+`930c66b8668553b5fa8c2ff0ef2f1c133d60d23c`. The host ran Linux 6.18.64 on
+x86-64 using Lean 4.36.0-rc2 (commit
+`b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a`) and Mathlib at
+`7bcc5e95ffc0d80d94adc6f17715f224d59d209b`. The run used cached artifacts
+for the nine exact public dependency revisions in the lockfile. Lake compiled
+all 247 Heat Flow modules and 186 bundled `OV` modules from source, including
+the root `HeatFlow` module.
+
+| Command | Outcome and scope |
+| --- | --- |
+| `python3 -B verification/check.py` | Passed the static inventory, source contract, import, dependency and challenge checks. |
+| `lake build` | Exit 0, 9,183 jobs. |
+| `lake env lean verification/Check.lean` | Exit 0. Checked the full recorded types of `HeatFlow.theorem11`, `HeatFlow.theorem12` and `HeatFlow.corollary13`, and printed their axiom dependencies. |
+| `python3 -B verification/check.py --axiom-log <log>` | Exit 0. Each of the three declarations uses exactly `propext`, `Classical.choice` and `Quot.sound`. |
+
+The clean run completed without a failed stage or retry. The
+[build evidence](verification/evidence/clean-cloud-build.txt) records
+selected output and exit statuses. Comparator, proof-export and standalone
+kernel checks below are from earlier runs.
+
+## Source checks and historical evidence
 
 | Check | Outcome and scope |
 | --- | --- |
@@ -32,6 +57,4 @@ the retained originals. [Archival hashes](verification/evidence/archival-hashes.
 [Source binding](verification/evidence/source-binding.json) ·
 [Historical step statuses](verification/evidence/default-status.tsv)
 
-This report records historical runtime evidence and the static checks above.
-It contains no fresh clean build, proof-export, kernel or Comparator verdict
-for the packaged layout. [Reproduction commands](VERIFICATION.md)
+[Reproduction commands](VERIFICATION.md)

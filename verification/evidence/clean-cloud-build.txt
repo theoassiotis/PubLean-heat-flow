@@ -1,0 +1,31 @@
+Clean Cloud build, 10 December 2026
+Tested source commit: 930c66b8668553b5fa8c2ff0ef2f1c133d60d23c
+Environment: Linux 6.18.64 x86-64
+Wrapper: bash scripts/verify.sh
+LEAN_NUM_THREADS=2
+
+The fresh checkout reused artifacts only for the nine pinned public dependencies.
+Lake built 247 Heat Flow modules and 186 bundled OV modules from source.
+The following excerpt retains the toolchain line, build completion line,
+declaration axiom output, policy result and all wrapper exit statuses.
+
+$ lean --version
+Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)
+
+$ lake build
+Build completed successfully (9183 jobs).
+
+$ lake env lean verification/Check.lean
+'HeatFlow.theorem11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeatFlow.theorem12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeatFlow.corollary13' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+$ python3 -B verification/check.py --axiom-log <declaration-check-log>
+All three production axiom reports use only permitted axioms.
+
+Step	Exit status
+toolchain	0
+production-build	0
+statements-and-axioms	0
+axiom-policy	0
+overall	0
